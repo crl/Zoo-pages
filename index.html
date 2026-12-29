@@ -19,8 +19,8 @@
       #retry{margin-top:20px;padding:10px 27px;border-radius:32px;background:#24583e;color:white;cursor:pointer}
       #retry[hidden]{display:none}
     </style>
-    <script type="module" crossorigin src="./assets/index-kjb-O3nU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B4xYbe2G.css">
+    <script type="module" crossorigin src="./assets/index-C7_DAIrJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dvy8hVnw.css">
   </head>
   <body>
     <section id="loading" aria-label="正在进入树屋动物园">
@@ -67,17 +67,31 @@
           <div class="book-tools">
             <button id="fold"></button>
             <label id="slider">
-              <span id="foldLabel"></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6.5 12 17 22 6.5M2 11l10 10 10-10"/>
+                <path d="M7.5 7a7 7 0 0 1 9 0M8 3.5 7 7l3.5.5m6-4 1 3.5-3.5.5"/>
+              </svg>
               <input type="range" id="aperture" min="0" max="100" value="100">
             </label>
           </div>
           <div class="book-exit">
-            <button id="gestures" aria-controls="bookHint" aria-expanded="false"></button>
-            <button id="back"></button>
+            <button id="autoplay" type="button" aria-pressed="false" aria-controls="caption">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/>
+                <path class="play" d="M9.2 7.6a.65.65 0 0 1 1-.55l6.4 4.4a.66.66 0 0 1 0 1.1l-6.4 4.4a.65.65 0 0 1-1-.55Z"/>
+                <path class="pause" d="M8.6 8h2.2v8H8.6zM13.2 8h2.2v8h-2.2z"/>
+                <path class="replay" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M8 10a4.6 4.6 0 1 1 0 4M8 6.8V10h3.2"/>
+              </svg>
+            </button>
+            <button id="back" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8.5 8.5l7 7m0-7-7 7"/>
+              </svg>
+            </button>
           </div>
           <div class="book-heading">
             <h2 id="storyTitle"></h2>
-            <span id="bookHint" hidden></span>
           </div>
           <div id="caption">
             <p aria-live="polite" aria-atomic="true"></p>
@@ -95,7 +109,7 @@
       </div>
       <button id="help" class="round">?</button>
     </main>
-    <dialog id="guide">
+    <dialog id="guide" closedby="any">
       <button id="dismiss" class="round"></button>
       <img src="./logo.svg" alt="The Carl Zoo">
       <h2></h2>
