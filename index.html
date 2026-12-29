@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#95d8f4">
+    <link rel="icon" href="./logo.svg" type="image/svg+xml">
+    <title>THE CARL ZOO · 树屋动物园</title>
+    <style>
+      html,body{margin:0}
+      #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;z-index:100;overflow:hidden;color:#214b39;font:600 14px "PingFang SC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 45%,#fffef2 18%,#f1f4d8 65%,#cbe8c1);transition:opacity .4s ease}
+      #loading.ready{opacity:0;pointer-events:none}
+      #loadingBrand{width:min(57vw,282px);rotate:-4deg;filter:drop-shadow(0 8px 5px #324d2824)}
+      #loading .track{width:min(66vw,308px);margin-top:46px}
+      #loading progress{display:block;border:0;appearance:none;width:100%;height:10px;background:#d6dfb7;border-radius:9px;overflow:hidden;accent-color:#407f42}
+      #loading progress::-webkit-progress-bar{background:#d6dfb7}
+      #loading progress::-webkit-progress-value{background:linear-gradient(90deg,#306744,#8ebd39);border-radius:9px;transition:width .2s}
+      #loading .status{display:flex;justify-content:space-between;margin-top:13px;letter-spacing:.075em;font-variant-numeric:tabular-nums}
+      #retry{margin-top:20px;padding:10px 27px;border-radius:32px;background:#24583e;color:white;cursor:pointer}
+      #retry[hidden]{display:none}
+    </style>
+    <script type="module" crossorigin src="./assets/index-CYys4QeM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4xYbe2G.css">
+  </head>
+  <body>
+    <section id="loading" aria-label="正在进入树屋动物园">
+      <img id="loadingBrand" src="./logo.svg" alt="The Carl Zoo" fetchpriority="high">
+      <div class="track">
+        <progress id="progress" value="0" max="100" aria-label="必要资源加载进度"></progress>
+        <div class="status"><span id="loadingStep" role="status">加载森林和天空</span><span id="percentage">0%</span></div>
+      </div>
+      <button id="retry" hidden>重新加载</button>
+    </section>
+    <main id="frame" inert>
+      <div id="stage">
+        <div id="sky"></div>
+        <div id="readingLight" aria-hidden="true"></div>
+        <canvas id="scene" aria-label="3D Zoo"></canvas>
+        <div id="beacons"></div>
+        <button id="logo"><img src="./logo.svg" alt="The Carl Zoo"></button>
+        <nav id="portraits"></nav>
+        <div id="tools">
+          <button id="weather" class="round" aria-expanded="false" aria-controls="weatherList"></button>
+          <button id="sound" class="round"></button>
+          <button id="lang" class="round" aria-expanded="false"></button>
+          <div id="weatherList" hidden></div>
+          <div id="languages" hidden>
+            <button lang="zh-CN" data-lang="zh">简体中文</button>
+            
+            <button lang="en" data-lang="us">English</button>
+          </div>
+        </div>
+        <div id="climb">
+          <button id="up" class="round"></button>
+          <div id="stops"></div>
+          <button id="down" class="round"></button>
+        </div>
+        <div id="hints"></div>
+        <section id="profile" hidden>
+          <i class="cord" aria-hidden="true"></i>
+          <button id="exit" class="round"></button>
+          <h2></h2>
+          <p></p>
+          <button id="read" class="pill"></button>
+        </section>
+        <section id="story" hidden aria-labelledby="storyTitle" tabindex="-1">
+          <div class="book-tools">
+            <button id="fold"></button>
+            <label id="slider">
+              <span id="foldLabel"></span>
+              <input type="range" id="aperture" min="0" max="100" value="100">
+            </label>
+          </div>
+          <div class="book-exit">
+            <button id="gestures" aria-controls="bookHint" aria-expanded="false"></button>
+            <button id="back"></button>
+          </div>
+          <div class="book-heading">
+            <h2 id="storyTitle"></h2>
+            <span id="bookHint" hidden></span>
+          </div>
+          <div id="caption">
+            <p aria-live="polite" aria-atomic="true"></p>
+            <div id="pages">
+              <button id="prev"></button>
+              <div class="pager">
+                <div class="folios" aria-hidden="true"></div>
+                <input type="range" id="paging" min="0" value="0" step="1">
+              </div>
+              <button id="next"></button>
+            </div>
+          </div>
+        </section>
+        <div id="notice" hidden role="alert"></div>
+      </div>
+      <button id="help" class="round">?</button>
+    </main>
+    <dialog id="guide">
+      <button id="dismiss" class="round"></button>
+      <img src="./logo.svg" alt="The Carl Zoo">
+      <h2></h2>
+      <div id="guideText"></div>
+      <button id="motion" class="pill"></button>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 115">
+ <title>THE CARL ZOO</title>
+ <defs>
+  <linearGradient id="pine" x2="0" y2="1">
+    <stop stop-color="#296748"/><stop offset="1" stop-color="#134333"/>
+  </linearGradient>
+  <linearGradient id="lime" x2="0" y2="1">
+    <stop stop-color="#80b53b"/><stop offset="1" stop-color="#53912c"/>
+  </linearGradient>
+  <g id="mark" fill="none" stroke-linejoin="round" stroke-linecap="round">
+   <path stroke="#154531" stroke-width="5.5" d="M38 24l13-2m-6 1 2 14m11-16 2 15m9-16 2 15m-11-7 9-1m20-9-11 1 1 15 11-1m-11-6 8-1"/>
+   <path stroke="url(#pine)" stroke-width="13.5" d="M34 58C4 49 9 111 39 95 M51 94L59 51 80 91M55 81L74 78 M93 89L90 48C122 40 126 68 94 70M100 69L116 88 M132 48L132 88 149 88"/>
+   <path stroke="url(#lime)" stroke-width="13.5" d="M161 48L182 50 159 89 180 91 M204 52C188 49 182 91 199 93C216 96 220 55 204 52Z M237 59C221 55 212 96 228 99C245 103 255 61 237 59Z"/>
+   <path fill="#81b93c" d="M131 37C110 41 98 31 96 13C115 10 130 20 131 37Z"/>
+   <path fill="#3e8c30" d="M133 36C130 14 147 5 166 7C166 27 152 38 133 36Z"/>
+  </g>
+  <filter id="edge" x="-.2" y="-.2" width="1.4" height="1.4" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="border"/>
+    <feFlood flood-color="#fffdf1"/><feComposite in2="border" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <use href="#mark" filter="url(#edge)"/>
+</svg>
